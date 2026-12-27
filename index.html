@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6026df">
+  <meta name="description" content="MyLaporan - ruang kerja dan dokumentasi pribadi.">
+  <title>MyLaporan</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="MyLaporan">
+        <span class="brand-mark">M</span><span>MyLaporan</span>
+      </a>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-page="home">⌂ <span>Beranda</span></button>
+        <button class="nav-item" data-page="journal">▤ <span>Jurnal</span></button>
+        <button class="nav-item" data-page="notes">▧ <span>Catatan</span></button>
+        <button class="nav-item" data-page="reports">▣ <span>Laporan</span></button>
+        <button class="nav-item" data-page="vault">▤ <span>Brankas</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="themeToggle" class="ghost-btn">◐ <span>Ganti tema</span></button>
+        <p class="muted small">Data tersimpan di perangkat ini</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">RUANG KERJA PRIBADI</p>
+          <h1 id="pageTitle">Beranda</h1>
+        </div>
+        <div class="top-actions">
+          <span class="local-status"><i></i> Lokal</span>
+          <button class="avatar" id="profileButton" title="Ubah nama profil">U</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-card">
+          <div>
+            <p class="welcome-kicker">Selamat datang kembali,</p>
+            <h2 id="welcomeName">Pengguna</h2>
+            <p class="welcome-desc">Catat aktivitas, rapikan informasi, dan susun laporanmu dalam satu tempat.</p>
+            <button class="primary-btn" data-go="journal">＋ Catat aktivitas</button>
+          </div>
+          <div class="welcome-art"><img src="assets/icons/icon-192.png" alt="Ikon MyLaporan"></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total jurnal</span><strong id="statJournals">0</strong><small>Catatan aktivitas</small></article>
+          <article class="stat-card"><span>Catatan pribadi</span><strong id="statNotes">0</strong><small>Ide dan informasi</small></article>
+          <article class="stat-card"><span>Laporan</span><strong id="statReports">0</strong><small>Dokumen tersimpan</small></article>
+        </div>
+        <div class="dashboard-charts">
+          <section class="chart-card weekly-card">
+            <div class="chart-head">
+              <div><p class="eyebrow">RITME AKTIVITAS</p><h2>Aktivitas 7 hari terakhir</h2></div>
+              <span class="chart-period">7 hari</span>
+            </div>
+            <div class="chart-summary"><strong id="weeklyTotal">0</strong><span>jurnal tercatat minggu ini</span></div>
+            <div class="line-chart-wrap">
+              <svg id="weeklyChart" viewBox="0 0 600 220" role="img" aria-label="Grafik jumlah jurnal selama tujuh hari terakhir" preserveAspectRatio="none"></svg>
+            </div>
+            <p class="chart-footnote" id="weeklyInsight">Grafik akan terisi saat kamu mulai mencatat jurnal.</p>
+          </section>
+          <section class="chart-card distribution-card">
+            <div class="chart-head">
+              <div><p class="eyebrow">RINGKASAN PENYIMPANAN</p><h2>Komposisi data</h2></div>
+            </div>
+            <div class="distribution-content">
+              <div class="donut-chart" id="dataDonut" role="img" aria-label="Diagram komposisi data">
+                <div class="donut-center"><strong id="totalRecords">0</strong><span>Total data</span></div>
+              </div>
+              <div class="chart-legend" id="distributionLegend">
+                <div class="legend-item"><i style="--legend-color:#8050ec"></i><span>Jurnal</span><strong id="legendJournals">0</strong></div>
+                <div class="legend-item"><i style="--legend-color:#38a4e8"></i><span>Catatan</span><strong id="legendNotes">0</strong></div>
+                <div class="legend-item"><i style="--legend-color:#ee72b7"></i><span>Laporan</span><strong id="legendReports">0</strong></div>
+                <div class="legend-item"><i style="--legend-color:#f4ae55"></i><span>Berkas</span><strong id="legendFiles">0</strong></div>
+              </div>
+            </div>
+            <p class="chart-footnote">Semua data dihitung dari penyimpanan di perangkat ini.</p>
+          </section>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">TERBARU</p><h2>Aktivitas terakhir</h2></div><button class="text-btn" data-go="journal">Lihat jurnal →</button></div>
+        <div class="panel" id="recentActivity"><div class="empty-state">Belum ada aktivitas. Mulai dengan mencatat jurnal pertamamu.</div></div>
+      </section>
+
+      <section class="page" id="page-journal">
+        <div class="section-heading"><div><p class="eyebrow">CATAT DAN DOKUMENTASIKAN</p><h2>Jurnal aktivitas</h2></div><button class="primary-btn" id="addJournalBtn">＋ Jurnal baru</button></div>
+        <div class="toolbar"><input id="journalSearch" type="search" placeholder="Cari aktivitas..."><input id="journalFilter" type="month" aria-label="Filter bulan"></div>
+        <div id="journalList" class="item-list"></div>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="section-heading"><div><p class="eyebrow">SIMPAN IDE DAN INFORMASI</p><h2>Catatan pribadi</h2></div><button class="primary-btn" id="addNoteBtn">＋ Catatan baru</button></div>
+        <div class="toolbar"><input id="noteSearch" type="search" placeholder="Cari catatan..."></div>
+        <div id="noteList" class="item-list"></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="section-heading"><div><p class="eyebrow">RANGKUM DATA MENJADI DOKUMEN</p><h2>Generator laporan</h2></div><button class="primary-btn" id="createReportBtn">＋ Buat laporan</button></div>
+        <div class="info-banner">Versi awal menyediakan penyusunan laporan manual dari jurnal tersimpan. Integrasi AI dan ekspor DOCX/PDF akan ditambahkan pada tahap berikutnya.</div>
+        <div id="reportList" class="item-list"></div>
+      </section>
+
+      <section class="page" id="page-vault">
+        <div class="section-heading"><div><p class="eyebrow">DOKUMEN DI PERANGKAT</p><h2>Brankas pribadi</h2></div><label class="primary-btn file-button">＋ Tambah berkas<input type="file" id="fileInput" multiple hidden></label></div>
+        <div class="info-banner">Berkas disimpan di database lokal browser pada perangkat ini. Jangan gunakan sebagai satu-satunya salinan dokumen penting; buat backup secara berkala.</div>
+        <div id="fileList" class="item-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navigasi mobile">
+    <button class="nav-item active" data-page="home">⌂<span>Beranda</span></button>
+    <button class="nav-item" data-page="journal">▤<span>Jurnal</span></button>
+    <button class="nav-item" data-page="notes">▧<span>Catatan</span></button>
+    <button class="nav-item" data-page="reports">▣<span>Laporan</span></button>
+    <button class="nav-item" data-page="vault">▤<span>Brankas</span></button>
+  </nav>
+
+  <dialog id="editorDialog">
+    <form id="editorForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow" id="dialogEyebrow">FORM</p><h2 id="dialogTitle">Tambah data</h2></div><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <div id="journalFields" class="form-fields">
+        <label>Judul aktivitas<input name="title" required maxlength="120" placeholder="Contoh: Mempelajari konfigurasi jaringan"></label>
+        <label>Tanggal<input name="date" type="date" required></label>
+        <label>Deskripsi<textarea name="description" rows="5" placeholder="Ceritakan aktivitas yang dilakukan..."></textarea></label>
+      </div>
+      <div id="noteFields" class="form-fields" hidden>
+        <label>Judul catatan<input name="noteTitle" maxlength="120" placeholder="Judul catatan" required></label>
+        <label>Kategori<select name="category"><option>Ide</option><option>Materi</option><option>Proyek</option><option>Pribadi</option><option>Lainnya</option></select></label>
+        <label>Isi catatan<textarea name="noteContent" rows="6" placeholder="Tulis catatanmu..." required></textarea></label>
+      </div>
+      <div id="reportFields" class="form-fields" hidden>
+        <label>Judul laporan<input name="reportTitle" required placeholder="Contoh: Laporan kegiatan bulan ini"></label>
+        <label>Ambil jurnal dari bulan<input name="reportMonth" type="month" required></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Batal</button><button type="submit" class="primary-btn">Simpan</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
